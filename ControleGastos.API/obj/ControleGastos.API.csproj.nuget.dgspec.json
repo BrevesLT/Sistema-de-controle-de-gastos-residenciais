@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj": {}
+    "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj": {
+    "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj",
+        "projectUniqueName": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj",
         "projectName": "ControleGastos.API",
-        "projectPath": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj",
+        "projectPath": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj",
         "packagesPath": "C:\\Users\\alyss\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\obj\\",
+        "outputPath": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\alyss\\AppData\\Roaming\\NuGet\\NuGet.Config"

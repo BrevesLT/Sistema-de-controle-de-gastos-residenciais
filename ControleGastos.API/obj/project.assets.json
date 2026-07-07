@@ -2891,11 +2891,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj",
+      "projectUniqueName": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj",
       "projectName": "ControleGastos.API",
-      "projectPath": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj",
+      "projectPath": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj",
       "packagesPath": "C:\\Users\\alyss\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\obj\\",
+      "outputPath": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\alyss\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -3391,7 +3391,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "O pacote 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 tem uma alta vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-2m69-gcr7-jv3q",
+      "message": "Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q",
       "libraryId": "SQLitePCLRaw.lib.e_sqlite3",
       "targetGraphs": [
         "net10.0"

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "3ssZjZgS8CU=",
+  "dgSpecHash": "L7Kb6w44t/0=",
   "success": true,
-  "projectFilePath": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj",
+  "projectFilePath": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\alyss\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\alyss\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.9\\microsoft.aspnetcore.openapi.10.0.9.nupkg.sha512",
@@ -47,10 +47,10 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "O pacote 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 tem uma alta vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-2m69-gcr7-jv3q",
-      "projectPath": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj",
+      "message": "Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q",
+      "projectPath": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\alyss\\Sistema-de-controle-de-gastos-residenciais\\ControleGastos.API\\ControleGastos.API.csproj",
+      "filePath": "C:\\Users\\alyss\\controle-gastos\\ControleGastos.API\\ControleGastos.API.csproj",
       "libraryId": "SQLitePCLRaw.lib.e_sqlite3",
       "targetGraphs": [
         "net10.0"

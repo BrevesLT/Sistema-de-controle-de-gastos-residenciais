@@ -24,10 +24,10 @@ public class RelatoriosController : ControllerBase
             {
                 Pessoa = p.Nome,
 
-                TotalReceitas = _context.Transacoes
+                Receita = _context.Transacoes
                     .Where(t => t.PessoaId == p.Id && t.Tipo == TipoTransacao.Receita)
                     .Sum(t => t.Valor),
-                TotalDespesas = _context.Transacoes
+                Despesas = _context.Transacoes
                     .Where(t => t.PessoaId == p.Id && t.Tipo == TipoTransacao.Despesa)
                     .Sum(t => t.Valor),
                 Saldo = _context.Transacoes
@@ -35,15 +35,15 @@ public class RelatoriosController : ControllerBase
                     .Sum(t => t.Tipo == TipoTransacao.Receita ? t.Valor : -t.Valor)
             })
             .ToListAsync();
-        var totalReceitas = relatorio.Sum(r => r.TotalReceitas);
-        var totalDespesas = relatorio.Sum(r => r.TotalDespesas);
+        var totalReceitas = relatorio.Sum(r => r.Receita);
+        var totalDespesas = relatorio.Sum(r => r.Despesas);
         var totalSaldo = relatorio.Sum(r => r.Saldo);
 
         var resumo = new
         {
-            TotalReceitas = totalReceitas,
-            TotalDespesas = totalDespesas,
-            TotalSaldo = totalSaldo
+            Receita = totalReceitas,
+            Despesas = totalDespesas,
+            Saldo = totalSaldo
         };
 
         return Ok(new { Relatorio = relatorio, Resumo = resumo });
