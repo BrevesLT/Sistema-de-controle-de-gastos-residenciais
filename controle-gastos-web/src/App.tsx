@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Pessoas from "./pages/Pessoas";
 import Transacoes from "./pages/Transacoes";
+import Relatorios from "./pages/Relatorios";
 import Sidebar from "./components/Sidebar";
 
 function App() {
@@ -12,7 +13,7 @@ function App() {
           <Route path="/" element={<h1>Dashboard</h1>} />
           <Route path="/transacoes" element={<Transacoes />} />
           <Route path="/pessoas" element={<Pessoas />} />
-          <Route path="/relatorios" element={<h1>Relatórios</h1>} />
+          <Route path="/relatorios" element={<Relatorios />} />
         </Routes>
       </div>
     </div>
