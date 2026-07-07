@@ -8,8 +8,8 @@ export interface Transacao {
   id: number;
   descricao: string;
   valor: number;
-  data: string;
-  tipo: string;
+  tipo: 'Receita' | 'Despesa';
+  pessoaId: number;
 }
 
 export interface Relatorio {

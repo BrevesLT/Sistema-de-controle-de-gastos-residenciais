@@ -9,7 +9,16 @@ function Pessoas() {
   const [nome, setNome] = useState('');
   const [idade, setIdade] = useState('');
 
-  
+  async function handleDeletar(id: number) {
+    try {
+      await api.delete(`/pessoas/${id}`);
+      const response = await api.get('/pessoas');
+      setPessoas(response.data);
+    } catch (error) {
+      console.error('Erro ao deletar pessoa:', error);
+    }
+  }
+
   async function handleCadastrar() {
     try {
       await cadastrarPessoa();
@@ -69,6 +78,7 @@ function Pessoas() {
             <p>Nome: {pessoa.nome}</p>
             <p>Idade: {pessoa.idade}</p>
             <Link to={`/pessoas/${pessoa.id}`}>Ver detalhes</Link>
+            <a href="#" onClick={(e) => { e.preventDefault(); handleDeletar(pessoa.id); }}>Deletar</a>
           </li>
         ))}
       </ul>

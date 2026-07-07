@@ -1,0 +1,110 @@
+import {useEffect, useState} from 'react';
+import {Link} from 'react-router-dom';
+import api from '../services/api';
+
+import type { Transacao } from '../types';
+import type { Pessoa } from '../types';
+
+function Transacoes() {
+  const [transacoes, setTransacoes] = useState<Transacao[]>([]);
+  const [descricao, setDescricao] = useState('');
+  const [valor, setValor] = useState('');
+  const [tipo, setTipo] = useState<'Receita' | 'Despesa'>('Receita');
+  const [pessoaId, setPessoaId] = useState(0);
+
+  const [pessoas, setPessoas] = useState<Pessoa[]>([]);
+
+  useEffect(() => {
+    async function fetchPessoas() {
+      try {
+        const response = await api.get('/pessoas');
+        setPessoas(response.data);
+      } catch (error) {
+        console.error('Erro ao buscar pessoas:', error);
+      }
+    }
+    fetchTransacoes();
+    fetchPessoas();
+  }, []);
+
+  async function fetchTransacoes() {
+      try { 
+        const response = await api.get('/transacoes');
+        setTransacoes(response.data);
+      } catch (error) {
+        console.error('Erro ao buscar transações:', error);
+      }
+    }
+
+  function handleCadastrar() {
+    const novaTransacao: Transacao = {
+      id: 0,
+      descricao,
+      valor: parseFloat(valor),
+      tipo,
+      pessoaId,
+    };
+    api.post('/transacoes', novaTransacao)
+      .then(() => {
+        setDescricao('');
+        setValor('');
+        setTipo('Receita');
+        setPessoaId(0);
+        fetchTransacoes();
+      });
+    }
+
+  return (
+    <div>
+      <h1>Transações</h1>
+      <div className="cadastro-transacao">
+        <h2>Cadastro de Transação</h2>
+        <input
+          type="text"
+          placeholder="Descrição"
+          value={descricao}
+          onChange={(e) => setDescricao(e.target.value)}
+        />
+        <input
+          type="number"
+          placeholder="Valor"
+          value={valor}
+          onChange={(e) => setValor(e.target.value)}
+        />
+        <select
+          value={tipo}
+          onChange={(e) => setTipo(e.target.value as 'Receita' | 'Despesa')}
+        >
+          <option value="Receita">Receita</option>
+          <option value="Despesa">Despesa</option>
+        </select>
+
+        <select
+          value={pessoaId}
+          onChange={(e) => setPessoaId(parseInt(e.target.value, 10))}
+        >
+          <option value={0}>Selecione uma pessoa</option>
+          {pessoas.map((pessoa) => (
+            <option key={pessoa.id} value={pessoa.id}>
+              {pessoa.nome}
+            </option>
+          ))}
+        </select>
+
+        <button onClick={handleCadastrar}>Cadastrar</button>
+      </div>
+
+      <div className="lista-transacoes">
+        <h2>Lista de Transações</h2>
+        <ul>
+          {transacoes.map((transacao) => (
+            <li key={transacao.id}>
+              <strong>{transacao.descricao}</strong> - R$ {transacao.valor.toFixed(2)}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+export default Transacoes;
