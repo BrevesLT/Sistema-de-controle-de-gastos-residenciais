@@ -7,6 +7,8 @@ namespace ControleGastos.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+
+// Controller responsável por gerenciar as operações relacionadas à entidade Transacao, como criar, ler, atualizar e deletar registros de transações no banco de dados.
 public class TransacoesController : ControllerBase
 {
     private readonly AppDbContext _context;
@@ -16,12 +18,16 @@ public class TransacoesController : ControllerBase
         _context = context;
     }
 
+    // GET: api/Transacoes
+    // Retorna a lista de todas as transações cadastradas no banco de dados.
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Transacao>>> GetTransacoes()
     {
         return await _context.Transacoes.ToListAsync();
     }
 
+    // GET: api/Transacoes/5
+    // Retorna uma transação específica com base no ID fornecido.
     [HttpGet("{id}")]
     public async Task<ActionResult<Transacao>> GetTransacao(int id)
     {
@@ -35,6 +41,8 @@ public class TransacoesController : ControllerBase
         return transacao;
     }
 
+    // POST: api/Transacoes
+    // Cria uma nova transação no banco de dados com base nos dados fornecidos.
     [HttpPost]
     public async Task<ActionResult<Transacao>> CreateTransacao(Transacao transacao)
     {
@@ -44,6 +52,7 @@ public class TransacoesController : ControllerBase
             return BadRequest("Pessoa não encontrada.");
         }
 
+        // Verifica se a pessoa é menor de idade e se a transação é do tipo Receita, como o desafio pediu
         if (transacao.Tipo == TipoTransacao.Receita && pessoa.Idade < 18)
         {
             return BadRequest("Não é permitido criar receitas para pessoas menores de 18 anos.");

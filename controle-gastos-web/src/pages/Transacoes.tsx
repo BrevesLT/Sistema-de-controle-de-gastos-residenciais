@@ -6,7 +6,9 @@ import './Transacoes.css';
 import type { Transacao } from '../types';
 import type { Pessoa } from '../types';
 
+
 function Transacoes() {
+  // Estados para armazenar a lista de transações, descrição, valor, tipo e pessoaId do formulário de cadastro, além da lista de pessoas para o select.
   const [transacoes, setTransacoes] = useState<Transacao[]>([]);
   const [descricao, setDescricao] = useState('');
   const [valor, setValor] = useState('');
@@ -15,6 +17,7 @@ function Transacoes() {
 
   const [pessoas, setPessoas] = useState<Pessoa[]>([]);
 
+  // useEffect para buscar a lista de transações e pessoas ao carregar o componente, chamando as funções fetchTransacoes e fetchPessoas que fazem requisições GET para a API e atualizam os estados transacoes e pessoas com os dados recebidos.
   useEffect(() => {
     async function fetchPessoas() {
       try {
@@ -28,6 +31,7 @@ function Transacoes() {
     fetchPessoas();
   }, []);
 
+  // Função para buscar a lista de transações, fazendo uma requisição GET para a API e atualizando o estado transacoes com os dados recebidos.
   async function fetchTransacoes() {
       try { 
         const response = await api.get('/transacoes');
@@ -36,7 +40,8 @@ function Transacoes() {
         console.error('Erro ao buscar transações:', error);
       }
     }
-
+  
+    // Função para cadastrar uma nova transação, enviando os dados do formulário para a API e atualizando a lista de transações após o cadastro
   function handleCadastrar() {
     const novaTransacao: Transacao = {
       id: 0,

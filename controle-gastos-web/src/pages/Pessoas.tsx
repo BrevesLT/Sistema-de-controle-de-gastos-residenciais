@@ -7,10 +7,12 @@ import './Pessoas.css';
 import type { Pessoa } from '../types';
 
 function Pessoas() {
+  // Estados pra armazenar a lista de pessoas, nome e idade do formulário de cadastro
   const [pessoas, setPessoas] = useState<Pessoa[]>([]);
   const [nome, setNome] = useState('');
   const [idade, setIdade] = useState('');
 
+  // Função para deletar uma pessoa pelo ID, atualizando a lista de pessoas após a exclusão.
   async function handleDeletar(id: number) {
     try {
       await api.delete(`/pessoas/${id}`);
@@ -29,6 +31,7 @@ function Pessoas() {
     }
   }
 
+  // Função para cadastrar uma nova pessoa, enviando os dados do formulário para a API e atualizando a lista de pessoas após o cadastro.
   async function cadastrarPessoa() {
     const novaPessoa: Pessoa = {
       id: 0, 
@@ -42,6 +45,7 @@ function Pessoas() {
     setPessoas(response.data);
   }
 
+  // useEffect para buscar a lista de pessoas ao carregar o componente, chamando a função fetchPessoas que faz uma requisição GET para a API e atualiza o estado pessoas com os dados recebidos.
   useEffect(() => {
     async function fetchPessoas() {
       try { 

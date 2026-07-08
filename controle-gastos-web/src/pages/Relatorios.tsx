@@ -7,6 +7,7 @@ import type { Relatorio, Pessoa } from "../types";
 import api from "../services/api";
 
 function Relatorios() {
+  // Estados para armazenar a lista de relatórios, resumo geral e lista de pessoas
   const [relatorios, setRelatorios] = useState<Relatorio[]>([]);
   const [resumo, setResumo] = useState({
     receita: 0,
@@ -15,6 +16,7 @@ function Relatorios() {
   });
   const [pessoas, setPessoas] = useState<Pessoa[]>([]);
 
+  // useEffect para buscar a lista de relatórios e pessoas ao carregar o componente, chamando as funções fetchRelatorios e fetchPessoas que fazem requisições GET para a API e atualizam os estados relatorios, resumo e pessoas com os dados recebidos.
   useEffect(() => {
     async function fetchRelatorios() {
       try {
