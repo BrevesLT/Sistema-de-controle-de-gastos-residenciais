@@ -10,7 +10,6 @@ function App() {
       <Sidebar />
       <div className="content">
         <Routes>
-          <Route path="/" element={<h1>Dashboard</h1>} />
           <Route path="/transacoes" element={<Transacoes />} />
           <Route path="/pessoas" element={<Pessoas />} />
           <Route path="/relatorios" element={<Relatorios />} />
