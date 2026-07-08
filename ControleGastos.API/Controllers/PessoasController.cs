@@ -44,7 +44,6 @@ public class PessoasController : ControllerBase
         return CreatedAtAction(nameof(GetPessoa), new { id = pessoa.Id }, pessoa);
     }
 
-    //Implementei o método UpdatePessoa com o PUT pra permitir a atualização e exclusão de pessoas.
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdatePessoa(int id, Pessoa pessoa)
     {
@@ -82,6 +81,9 @@ public class PessoasController : ControllerBase
         {
             return NotFound();
         }
+
+        var transacoes = _context.Transacoes.Where(t => t.PessoaId == id);
+        _context.Transacoes.RemoveRange(transacoes);
 
         _context.Pessoas.Remove(pessoa);
         await _context.SaveChangesAsync();

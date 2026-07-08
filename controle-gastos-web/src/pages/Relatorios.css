@@ -1,0 +1,151 @@
+:root {
+  --primary-color: #e0e0e0;
+  --secondary-color: #046096;
+}
+
+.relatorios-container {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+}
+
+.resumo {
+  display: flex;
+  padding: 0px;
+  border-radius: 8px;
+  width: 95%;
+}
+.resumo h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.total-receita {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  margin: 8px;
+  border-radius: 8px;
+  width: 50%;
+  height: 80px;
+  background-color: rgb(0, 128, 0, 0.1);
+}
+
+.total-receita svg {
+  padding: 8px;
+  margin: 8px;
+  background-color: rgb(0, 128, 0, 0.2);
+  border-radius: 10px;
+}
+
+.total-receita p {
+  margin: 0;
+  font-size: 20px;
+  color: black;
+}
+
+.total-receita strong {
+  font-size: 24px;
+  color: black;
+}
+
+.total-despesas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  margin: 8px;
+  border-radius: 8px;
+  width: 50%;
+  background-color: rgb(255, 0, 0, 0.1);
+}
+.total-despesas svg {
+  padding: 8px;
+  margin: 8px;
+  background-color: rgb(255, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.total-despesas p {
+  margin: 0;
+  font-size: 20px;
+  color: black;
+}
+
+.total-despesas strong {
+  font-size: 24px;
+  color: black;
+}
+
+.total-saldo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  margin: 8px;
+  border-radius: 8px;
+  width: 50%;
+  background-color: rgb(0, 0, 255, 0.1);
+}
+.total-saldo svg {
+  padding: 8px;
+  margin: 8px;
+  background-color: rgb(0, 0, 255, 0.2);
+  border-radius: 10px;
+}
+
+.total-saldo p {
+  margin: 0;
+  font-size: 20px;
+  color: black;
+}
+
+.total-saldo strong {
+  font-size: 24px;
+  color: black;
+}
+
+.receita-content, .despesas-content, .saldo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resumo-pessoal {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  width: 95%;
+}
+
+.resumo-pessoal table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.resumo-pessoal th, .resumo-pessoal td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.resumo-pessoal th {
+  background-color: rgb(211, 211, 211);
+  color: rgb(0, 0, 0);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.resumo-pessoal td {
+  background-color: rgb(240, 240, 240);
+  color: rgb(0, 0, 0);
+  border-radius: 0px 0px 8px 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

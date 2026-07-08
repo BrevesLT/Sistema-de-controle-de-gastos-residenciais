@@ -1,4 +1,7 @@
 import {useEffect, useState} from "react";
+import { MoveUp, MoveDown, WalletMinimal } from "lucide-react";
+
+import "./Relatorios.css";
 
 import type { Relatorio, Pessoa } from "../types";
 import api from "../services/api";
@@ -36,10 +39,33 @@ function Relatorios() {
   }, []);
 
   return (
-    <div>
-      <h1>Relatórios</h1>
+    <div className="relatorios-container">
+      <h1>Resumo</h1>
+      <div className="resumo">
+        <div className="total-receita">
+          <MoveUp size={34} color="green" />
+          <div className="receita-content">
+            <p>Total Receita</p>
+            <strong>R${resumo.receita.toFixed(2)}</strong>
+          </div>
+        </div>
+        <div className="total-despesas">
+          <MoveDown size={34} color="red" />
+          <div className="despesas-content">
+            <p>Total Despesas</p>
+            <strong>R${resumo.despesas.toFixed(2)}</strong>
+          </div>
+        </div>
+        <div className="total-saldo">
+          <WalletMinimal size={34} color="blue" />
+          <div className="saldo-content">
+            <p>Total Saldo</p>
+            <strong>R${resumo.saldo.toFixed(2)}</strong>
+          </div>
+        </div>
+      </div>
+      <h2>Resumo Pessoal</h2>
       <div className="resumo-pessoal">
-        <h2>Resumo Pessoal</h2>
         <table>
           <thead>
             <tr>
@@ -53,19 +79,13 @@ function Relatorios() {
             {relatorios.map((relatorio) => (
               <tr key={relatorio.pessoa}>
                 <td>{relatorio.pessoa}</td>
-                <td>{relatorio.receita}</td>
-                <td>{relatorio.despesas}</td>
-                <td>{relatorio.saldo}</td>
+                <td>R${relatorio.receita.toFixed(2)}</td>
+                <td>R${relatorio.despesas.toFixed(2)}</td>
+                <td>R${relatorio.saldo.toFixed(2)}</td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-      <div className="resumo">
-        <h2>Resumo</h2>
-        <p>Receita: {resumo.receita}</p>
-        <p>Despesas: {resumo.despesas}</p>
-        <p>Saldo: {resumo.saldo}</p>
       </div>
     </div>
   );

@@ -1,0 +1,130 @@
+:root {
+  --primary-color: #e0e0e0;
+  --secondary-color: #046096;
+}
+
+.pessoas-container {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+
+}
+
+.pessoas-container h1 {
+  margin: 0;
+  font-size: 32px;
+  color: black;
+}
+
+.cadastro-pessoa {
+  background-color: var(--primary-color);
+  padding: 24px;
+  border-radius: 8px;
+  width: 95%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cadastro-pessoa h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.cadastro-pessoa input {
+  width: 300px;
+  height: 32px;
+  padding: 8px;
+  margin-right: 8px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.cadastro-pessoa button {
+  background-color: rgb(0, 119, 255);
+  font-weight: bold;
+  font-size: 18px;
+  color: white;
+  height: 40px;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cadastro-pessoa button:hover {
+  background-color: rgb(0, 99, 210);
+}
+
+.cadastro-pessoa .idade-input {
+  width: 100px;
+}
+
+.lista-pessoas {
+  background-color: var(--primary-color);
+  padding: 24px;
+  border-radius: 8px;
+  width: 95%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lista-pessoas h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.lista-pessoas ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-pessoas li {
+  background-color: var(--primary-color);
+  padding: 16px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 4fr 2fr 2fr 1fr;
+  align-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+.lista-pessoas li:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.lista-pessoas li p {
+  margin: 0;
+  font-size: 18px;
+  padding-right: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lista-pessoas li a {
+  justify-self: end;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e53e3e;
+  background-color: #fff5f5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.lista-pessoas li a:hover {
+  background-color: #fed7d7;
+}

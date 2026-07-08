@@ -19,7 +19,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("ReactApp",
         policy =>
         {
-            policy.WithOrigins("http://localhost:5175")
+            policy.WithOrigins("http://localhost:5173")
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });
@@ -31,6 +31,6 @@ app.UseCors("ReactApp");
 app.UseSwagger();
 app.UseSwaggerUI();
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.MapControllers();
 app.Run();

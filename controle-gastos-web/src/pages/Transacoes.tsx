@@ -1,6 +1,8 @@
 import {useEffect, useState} from 'react';
 import api from '../services/api';
 
+import './Transacoes.css';
+
 import type { Transacao } from '../types';
 import type { Pessoa } from '../types';
 
@@ -54,7 +56,7 @@ function Transacoes() {
     }
 
   return (
-    <div>
+    <div className="transacoes-container">
       <h1>Transações</h1>
       <div className="cadastro-transacao">
         <h2>Cadastro de Transação</h2>
@@ -98,7 +100,9 @@ function Transacoes() {
         <ul>
           {transacoes.map((transacao) => (
             <li key={transacao.id}>
-              <strong>{transacao.descricao}</strong> - R$ {transacao.valor.toFixed(2)}
+              <strong>Descrição: {transacao.descricao}</strong>
+              <strong>Tipo: {transacao.tipo}</strong>
+              <p>Valor: R$ {transacao.valor.toFixed(2)}</p>
             </li>
           ))}
         </ul>

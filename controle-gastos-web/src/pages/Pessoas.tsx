@@ -2,6 +2,8 @@ import {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
 import api from '../services/api';
 
+import './Pessoas.css';
+
 import type { Pessoa } from '../types';
 
 function Pessoas() {
@@ -54,17 +56,19 @@ function Pessoas() {
   }, []);
 
   return (
-    <div>
+    <div className="pessoas-container">
       <h1>Pessoas</h1>
       <div className="cadastro-pessoa">
         <h2>Cadastro de Pessoa</h2>
         <input 
+          className="nome-input"
           type="text" 
           placeholder="Nome" 
           value={nome}
           onChange={(e) => setNome(e.target.value)}
         />
         <input 
+          className="idade-input"
           type="number" 
           placeholder="Idade" 
           value={idade}
@@ -72,16 +76,20 @@ function Pessoas() {
         />
         <button onClick={handleCadastrar}>Cadastrar</button>
       </div>
-      <ul>
+      <div className="lista-pessoas">
+        <h2>Lista de Pessoas</h2>
+        <ul>
         {pessoas.map((pessoa: Pessoa) => (
           <li key={pessoa.id}>
             <p>Nome: {pessoa.nome}</p>
             <p>Idade: {pessoa.idade}</p>
-            <Link to={`/pessoas/${pessoa.id}`}>Ver detalhes</Link>
+            <p>Id: {pessoa.id}</p>
             <a href="#" onClick={(e) => { e.preventDefault(); handleDeletar(pessoa.id); }}>Deletar</a>
           </li>
         ))}
       </ul>
+      </div>
+      
     </div>
   );
 }
