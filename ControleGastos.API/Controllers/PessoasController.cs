@@ -53,38 +53,6 @@ public class PessoasController : ControllerBase
         return CreatedAtAction(nameof(GetPessoa), new { id = pessoa.Id }, pessoa);
     }
 
-    // PUT: api/Pessoas/5
-    // Atualiza os dados de uma pessoa existente com base no ID fornecido.
-    // O desafio não pediu atualização de pessoas, mas como todo o histórico de transações está vinculado a uma pessoa, eu achei que seria interessante permitir a atualização de pessoas, caso o usuário queira corrigir algum dado, ao invés de ter que deletar a pessoa e todas as transações vinculadas a ela.
-    [HttpPut("{id}")]
-    public async Task<IActionResult> UpdatePessoa(int id, Pessoa pessoa)
-    {
-        if (id != pessoa.Id)
-        {
-            return BadRequest();
-        }
-
-        _context.Entry(pessoa).State = EntityState.Modified;
-
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!PessoaExists(id))
-            {
-                return NotFound();
-            }
-            else
-            {
-                throw;
-            }
-        }
-
-        return NoContent();
-    }
-
     // DELETE: api/Pessoas/5
     // Deleta uma pessoa  específica com base no ID fornecido.
     [HttpDelete("{id}")]
